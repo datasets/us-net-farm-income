@@ -1,0 +1,214 @@
+{
+  "name": "us-net-farm-income",
+  "title": "US Net Farm Income since 1910",
+  "description": "US net farm income is forecast at $144 billion in 2026, down from $163 billion in 2025; adjusted for inflation it peaked at $206 billion (in 2026 dollars) in 2022, the highest since the inflation-adjusted series begins in 1929. Government payments are forecast at $44 billion, about 30% of farm income. Net farm income, net cash income, gross income, cash receipts, expenses and government payments every year since 1910, from the USDA Economic Research Service. Checked for updates monthly; ERS publishes three times a year.",
+  "keywords": [
+    "farm income",
+    "agriculture",
+    "farming",
+    "farm subsidies",
+    "USDA",
+    "ERS",
+    "united states"
+  ],
+  "licenses": [
+    {
+      "name": "US-PD",
+      "path": "https://www.copyright.gov/title17/92chap1.html#105",
+      "title": "Public domain (work of the US federal government, 17 USC 105)"
+    }
+  ],
+  "sources": [
+    {
+      "title": "USDA Economic Research Service, Farm Income and Wealth Statistics: U.S. and state-level farm income and wealth statistics (data file, release of 2 December 2026)",
+      "path": "https://www.ers.usda.gov/data-products/farm-income-and-wealth-statistics/data-files-u-s-and-state-level-farm-income-and-wealth-statistics"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 200,
+    "gate": {
+      "resources": {
+        "us-net-farm-income": {
+          "key": "year",
+          "minRows": 115
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "name": "us-net-farm-income",
+      "path": "data/us-net-farm-income.csv",
+      "title": "US net farm income and its main components, thousand dollars, each year since 1910",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Calendar year."
+          },
+          {
+            "name": "net_farm_income",
+            "type": "integer",
+            "description": "Net farm income: the value of the year's farm production minus production expenses, including changes in inventories and non-cash income. Thousand US dollars, current prices."
+          },
+          {
+            "name": "net_cash_income",
+            "type": "integer",
+            "description": "Net cash income: cash receipts and other cash farm income minus cash expenses. Thousand US dollars, current prices."
+          },
+          {
+            "name": "gross_farm_income",
+            "type": "integer",
+            "description": "Gross farm income, including cash receipts, government payments, inventory change and non-cash income. Thousand US dollars, current prices."
+          },
+          {
+            "name": "cash_receipts",
+            "type": "integer",
+            "description": "Cash receipts from all farm commodities (crops and livestock). Thousand US dollars, current prices."
+          },
+          {
+            "name": "production_expenses",
+            "type": "integer",
+            "description": "Total production expenses, including operator dwellings. Thousand US dollars, current prices."
+          },
+          {
+            "name": "government_payments",
+            "type": "integer",
+            "description": "Total direct government payments to farmers. From 1933. Thousand US dollars, current prices."
+          },
+          {
+            "name": "gdp_deflator",
+            "type": "number",
+            "description": "Chain-type GDP price index used by ERS, latest year = 100. From 1929."
+          },
+          {
+            "name": "net_farm_income_real",
+            "type": "integer",
+            "description": "Net farm income in latest-year dollars: net farm income x 100 / gdp_deflator. Thousand US dollars. From 1929."
+          },
+          {
+            "name": "forecast",
+            "type": "boolean",
+            "description": "true for the latest year, which ERS forecasts."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "real-income",
+      "title": "US farm income hit a record in 2022 and is forecast to fall to $144 billion in 2026",
+      "description": "US net farm income in 2026 dollars (deflated with the GDP chain-type price index), billions, each year since 1929; the latest year is an ERS forecast (USDA ERS, Farm Income and Wealth Statistics).",
+      "resources": [
+        "us-net-farm-income"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 320,
+        "transform": [
+          {
+            "filter": "datum.net_farm_income_real !== '' && datum.net_farm_income_real !== null"
+          },
+          {
+            "calculate": "toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.net_farm_income_real)/1e6",
+            "as": "bn"
+          },
+          {
+            "calculate": "(datum.forecast === true || datum.forecast == 'true') ? 'Forecast' : 'Estimate'",
+            "as": "kind"
+          }
+        ],
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2,
+              "color": "#111827"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "scale": {
+                  "domain": [
+                    1929,
+                    2026
+                  ]
+                },
+                "axis": {
+                  "title": null,
+                  "format": "d",
+                  "tickCount": 10
+                }
+              },
+              "y": {
+                "field": "bn",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Net farm income (billions, 2026 dollars)"
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "yr",
+                  "type": "quantitative",
+                  "format": "d",
+                  "title": "Year"
+                },
+                {
+                  "field": "bn",
+                  "type": "quantitative",
+                  "format": ".0f",
+                  "title": "Billions (2026 dollars)"
+                },
+                {
+                  "field": "kind",
+                  "title": "Status"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.kind == 'Forecast'"
+              }
+            ],
+            "mark": {
+              "type": "point",
+              "filled": true,
+              "size": 60,
+              "color": "#9ca3af"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative"
+              },
+              "y": {
+                "field": "bn",
+                "type": "quantitative"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
