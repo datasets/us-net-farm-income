@@ -2,7 +2,7 @@ US farmers' net income is forecast at $144 billion in 2026, down from $163 billi
 
 ## What stands out
 
-- **Government payments are back near their 2020 high in cash terms**: $44 billion forecast for 2026, against $46 billion in 2020, when pandemic aid peaked, and $10 billion in 2024. Adjusted for inflation, 2020's payments were about a quarter higher than 2026's.
+- **Government payments are back near their 2020 high in cash terms**: $44 billion forecast for 2026, against $46 billion in 2020, when pandemic aid peaked, and $10 billion in 2024. Adjusted for inflation, 2020's payments were about a third higher than 2026's.
 - **The worst year in real terms was 1983**: $40 billion in 2026 dollars, about the same as in 1932, at the bottom of the Depression.
 - **2026 is still above the recent average**: the forecast is about 15% higher, in real terms, than the 2000 to 2025 average of $125 billion.
 

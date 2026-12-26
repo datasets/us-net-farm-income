@@ -109,7 +109,7 @@
     {
       "name": "real-income",
       "title": "US farm income hit a record in 2022 and is forecast to fall to $144 billion in 2026",
-      "description": "US net farm income in 2026 dollars (deflated with the GDP chain-type price index), billions, each year since 1929; the latest year is an ERS forecast (USDA ERS, Farm Income and Wealth Statistics).",
+      "description": "US net farm income in the latest year's dollars (deflated with the GDP chain-type price index), billions, each year since 1929; the latest year is an ERS forecast (USDA ERS, Farm Income and Wealth Statistics).",
       "resources": [
         "us-net-farm-income"
       ],
@@ -146,10 +146,8 @@
                 "field": "yr",
                 "type": "quantitative",
                 "scale": {
-                  "domain": [
-                    1929,
-                    2026
-                  ]
+                  "domainMin": 1929,
+                  "nice": false
                 },
                 "axis": {
                   "title": null,
@@ -161,7 +159,7 @@
                 "field": "bn",
                 "type": "quantitative",
                 "axis": {
-                  "title": "Net farm income (billions, 2026 dollars)"
+                  "title": "Net farm income (billions, adjusted for inflation)"
                 }
               },
               "tooltip": [
@@ -175,7 +173,7 @@
                   "field": "bn",
                   "type": "quantitative",
                   "format": ".0f",
-                  "title": "Billions (2026 dollars)"
+                  "title": "Billions (latest year's dollars)"
                 },
                 {
                   "field": "kind",
